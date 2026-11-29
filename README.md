@@ -1,5 +1,6 @@
 # Virtual Memory & Page Replacement Simulator
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=flat&logo=github)](https://ayaan-22.github.io/Virtual-Memory-Page-Replacement-Simulator/)
 [![CI](https://github.com/Ayaan-22/Virtual-Memory-Page-Replacement-Simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayaan-22/Virtual-Memory-Page-Replacement-Simulator/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-195%20passed-brightgreen.svg)](vmsim_v2/tests/)
@@ -69,13 +70,14 @@ Virtual Memory & Page Replacement Simulator/
 
 ### 1. Using v2 (Latest Version)
 
-#### Option A: Web Visualizer
-Open [`vmsim_v2/visualizer.html`](vmsim_v2/visualizer.html) in any modern web browser.
-- Runs self-contained with its built-in JavaScript engine.
-- For full prefetch and EAT calculation using the Python engine, launch the background server:
-  ```bash
-  python -m vmsim_v2.vmsim serve
-  ```
+#### Option A: Web Visualizer (Live Online or Local)
+- **Live Online:** Launch directly in your browser at **[ayaan-22.github.io/Virtual-Memory-Page-Replacement-Simulator](https://ayaan-22.github.io/Virtual-Memory-Page-Replacement-Simulator/)** (hosted via GitHub Pages).
+- **Run Locally:** Open [`vmsim_v2/visualizer.html`](vmsim_v2/visualizer.html) in any modern web browser.
+  - Runs self-contained with its built-in JavaScript engine.
+  - For full prefetch and EAT calculation using the Python engine, launch the background server:
+    ```bash
+    python -m vmsim_v2.vmsim serve
+    ```
 
 #### Option B: Command Line Interface (CLI)
 From the repository root or inside `vmsim_v2`:
