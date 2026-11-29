@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: vmsim-backend
+    runtime: python
+    buildCommand: ""
+    startCommand: "python -m vmsim serve --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHONPATH
+        value: vmsim_v2
+      - key: PYTHONUNBUFFERED
+        value: "1"

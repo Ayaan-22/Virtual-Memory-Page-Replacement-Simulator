@@ -347,7 +347,8 @@ function makeSelect(root,opts,value,onChange){
   paint();
   return{get value(){return cur},set value(v){cur=v;paint()}};
 }
-const API="http://127.0.0.1:8765",CMD="python -m vmsim serve";
+let API=(new URLSearchParams(location.search).get("api"))||localStorage.getItem("vmsim-api")||"http://127.0.0.1:8765";
+const CMD="python -m vmsim serve";
 const WL=[{v:"textbook",t:"Textbook string",d:"20 references from Silberschatz"},{v:"belady",t:"Belady's anomaly",d:"FIFO faults more with 4 frames than with 3"},
   {v:"loop",t:"Loop of frames+1 pages",d:"LRU and FIFO miss every single time"},{v:"zipf",t:"Zipf hot set",d:"A few pages receive most references"},
   {v:"phases",t:"Shifting working set",d:"Locality that moves every 20 steps"},{v:"uniform",t:"Uniform random",d:"No locality, so the policies tie"}];
@@ -543,8 +544,17 @@ $("#grid").addEventListener("mouseover",e=>{const c=e.target.closest(".c");hlP=c
 $("#grid").addEventListener("mouseleave",()=>{hlP=null;hl(null)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)ping()});
 $("#sPy").onclick=async()=>{
-  if(!py.online)return toast({kind:"warn",title:"Python engine is offline",text:"Start the server from the project folder, then this page connects by itself:",cmd:true,ms:12000});
-  await ping();if(py.online)toast({kind:"ok",title:"Python engine is online",text:`vmsim v${py.ver} is responding on 127.0.0.1:8765.`,ms:4200})};
+  if(!py.online){
+    const custom=prompt("Python engine is offline.\n\nEnter server API URL (or leave default for local server):",API);
+    if(custom!==null&&custom.trim()){
+      API=custom.trim().replace(/\/+$/,"");
+      try{localStorage.setItem("vmsim-api",API)}catch(e){}
+      await ping();
+      if(py.online)return toast({kind:"ok",title:"Python engine connected",text:`vmsim v${py.ver} is online at ${API}.`,ms:4200});
+    }
+    return toast({kind:"warn",title:"Python engine is offline",text:"Start the server locally with the command below or connect a deployed server:",cmd:true,ms:12000});
+  }
+  await ping();if(py.online)toast({kind:"ok",title:"Python engine is online",text:`vmsim v${py.ver} is responding at ${API}.`,ms:4200})};
 document.addEventListener("keydown",e=>{const tag=e.target.tagName;
   if(/INPUT|SELECT|TEXTAREA/.test(tag)||e.target.closest(".sel"))return;
   if(e.key===" "){if(tag==="BUTTON")return;e.preventDefault();play()}

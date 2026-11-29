@@ -148,11 +148,14 @@ def cmd_report(a) -> int:
 
 
 def cmd_serve(a) -> int:
+    import os
     from .server import make_server
-    if a.host not in ("127.0.0.1", "localhost", "::1"):
-        print(f"WARNING: serving on {a.host} exposes the engine to other machines on your network.", file=sys.stderr)
-    srv = make_server(a.host, a.port)
-    print(f"vmsim engine listening on http://{a.host}:{a.port}  (Ctrl+C to stop)")
+    host = os.environ.get("HOST", a.host)
+    port = int(os.environ.get("PORT", a.port))
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        print(f"WARNING: serving on {host} exposes the engine to other machines on your network.", file=sys.stderr)
+    srv = make_server(host, port)
+    print(f"vmsim engine listening on http://{host}:{port}  (Ctrl+C to stop)")
     print("Open visualizer.html and pick 'Python engine' under Engine.")
     try:
         srv.serve_forever()
